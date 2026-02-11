@@ -1,0 +1,127 @@
+/* ===========================
+   RESERVATION FORM
+   =========================== */
+.reservation-form {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  /* ===== FORM FIELDS ===== */
+  label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #712713;
+  }
+
+  input,
+  select {
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+
+    &:focus {
+      outline: none;
+      border-color: #a73737;
+      box-shadow: 0 0 0 2px rgba(167, 55, 55, 0.2);
+    }
+  }
+}
+
+/* ===== SLOTS HEADING ===== */
+.slots-heading {
+  margin: 0.5rem 0;
+  padding-bottom: 5px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #712713;
+  border-bottom: 2px solid #e2bcac;
+}
+
+/* ===== SLOTS GRID ===== */
+.slots-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+
+  button {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    background-color: #f5eae0;
+    color: #712713;
+
+    /* ===== AVAILABLE STATE ===== */
+    &.available {
+      background-color: #a73737;
+      color: white;
+      border-color: #712713;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background-color: #712713;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    /* ===== DISABLED STATE ===== */
+    &:disabled {
+      background-color: #e2bcac;
+      color: #712713;
+      opacity: 0.6;
+      cursor: not-allowed;
+      border-color: #c9a491;
+      box-shadow: none;
+    }
+  }
+}
+
+/* ===== DESKTOP OPTIMIZATION ===== */
+@media (min-width: 768px) {
+  .reservation-form {
+    max-width: 700px;
+    padding: 3rem;
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+
+      label {
+        margin-bottom: 0;
+      }
+
+      /* Full-width inputs */
+      .full-width-input {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Slots heading spans full width */
+    .slots-heading {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}
